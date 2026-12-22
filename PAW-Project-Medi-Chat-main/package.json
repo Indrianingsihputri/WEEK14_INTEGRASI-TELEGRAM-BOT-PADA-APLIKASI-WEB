@@ -1,0 +1,30 @@
+{
+  "name": "baru-main",
+  "version": "1.0.0",
+  "description": "Medi-Chat Sistem Informasi Layanan Kesehatan",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node database/seed",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.19.0",
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "nodemon": "^3.1.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
