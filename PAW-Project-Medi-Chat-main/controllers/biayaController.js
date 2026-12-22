@@ -1,7 +1,7 @@
 //ini rev
 //file baru
 
-const model = require('../models/biayaModel');
+const model = require('../services/biayaService');
 const makeController = require('../utils/makeController');
 const kat = require('../utils/kategori');
 const { notifyCrud } = require('../utils/telegramNotify');

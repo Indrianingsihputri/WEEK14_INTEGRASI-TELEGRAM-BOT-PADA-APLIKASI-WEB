@@ -1,7 +1,7 @@
 //ini rev
 //ini file baru
 
-const model = require('../models/pengumumanModel');
+const model = require('../services/pengumumanService');
 const makeController = require('../utils/makeController');
 const { notifyCrud } = require('../utils/telegramNotify');
 

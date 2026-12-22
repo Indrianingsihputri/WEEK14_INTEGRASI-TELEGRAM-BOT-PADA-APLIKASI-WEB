@@ -119,6 +119,13 @@ CRUD jadwal, biaya, dan pengumuman memakai factory `utils/makeController.js`. Ho
 
 ![Notifikasi chat](./images/week14-notif-chat.png)
 
+### 3.3 Penerapan DRY
+
+- Controller web dan bot memakai service yang sama di folder
+  `services/` (`jadwalService`, `biayaService`, `pengumumanService`).
+- Bot memakai ulang `formatRupiah` dan konstanta kategori milik web.
+- Semua notifikasi CRUD lewat satu helper, `notifyCrud`.
+
 ---
 
 ## 4. Bot Command dan Long Polling
@@ -204,3 +211,9 @@ npm test
 - **Keamanan:** command data dibatasi ke satu chat admin, token hanya di `.env`, dan isi pertanyaan pasien tidak diteruskan ke Telegram.
 - **Ketahanan:** pengiriman tidak di-`await` dan errornya ditangkap, sehingga gangguan Telegram tidak menggagalkan proses di web.
 - **Keterbatasan:** notifikasi yang gagal tidak dikirim ulang; hanya satu admin (atau satu grup) yang didukung; endpoint chat publik dapat membuat notifikasi ramai; jika polling berhenti, server perlu di-restart agar command aktif kembali.
+- **Kendala 1:** server gagal jalan (`Cannot find module
+  'node-telegram-bot-api'`) karena library belum terpasang. Diatasi
+  dengan memasang `node-telegram-bot-api` 2.x.
+- **Kendala 2:** perubahan jadwal tidak mengirim notifikasi karena
+  `jadwalController.js` belum memanggil `notifyCrud`. Diatasi dengan
+  menambahkan hook `onSuccess`.

@@ -3,9 +3,9 @@
 // Week 14 - Bot Telegram Medi-Chat (node-telegram-bot-api v2, long polling).
 // Kontrak perilaku: contract/telegram-bot-contract.md
 const { Bot } = require('node-telegram-bot-api');
-const jadwalModel = require('../../models/jadwalModel');
-const biayaModel = require('../../models/biayaModel');
-const pengumumanModel = require('../../models/pengumumanModel');
+const jadwalModel = require('../../services/jadwalService');
+const biayaModel = require('../../services/biayaService');
+const pengumumanModel = require('../../services/pengumumanService');
 const { formatRupiah } = require('../../utils/format');
 const { VISITE } = require('../../utils/kategori');
 
