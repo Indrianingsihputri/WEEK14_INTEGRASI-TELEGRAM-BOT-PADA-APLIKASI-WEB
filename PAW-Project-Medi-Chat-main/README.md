@@ -12,6 +12,14 @@ Website informasi layanan Puskesmas + chatbot AI (Gemini) + panel admin. Stack: 
 6. `npm run seed`
 7. `npm start` , buka [http://localhost:3000](http://localhost:3000)
 
+## Bot Telegram
+
+1. Buat bot lewat @BotFather, lalu isi `TELEGRAM_BOT_TOKEN` di `.env`.
+2. Jalankan `npm install` dan `npm start`.
+3. Kirim `/id` ke bot, isi `TELEGRAM_CHAT_ID`, lalu restart server.
+
+Command admin: `/start`, `/help`, `/jadwal`, `/biaya`, `/pengumuman`, `/status`.
+
 ## Tampilan Halaman
 
 <h2>Halaman Utama Web</h2>
